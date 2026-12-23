@@ -1,12 +1,13 @@
 <p align="center">
   <img src="assets/hero.svg" width="828" alt="DETO, Abdufattoh Pulatov. AI Engineer in Progress, Unity + AI Developer, RAG Enthusiast, Open Source Builder. Keep Learning. Keep Building." />
-  <img src="assets/whoami.svg" width="412" alt="Personal profile, listed as text at the end of this page" />
-  <img src="assets/now.svg" width="412" alt="Current focus and goals, listed as text at the end of this page" />
+  <img src="assets/about.svg" width="412" alt="About me, listed as text at the end of this page" />
+  <img src="assets/now.svg" width="412" alt="What I am working on now, listed as text at the end of this page" />
   <img src="assets/stack.svg" width="412" alt="Languages, frameworks and tools, listed as text at the end of this page" />
   <img src="assets/ai.svg" width="412" alt="AI and machine learning tools, listed as text at the end of this page" />
   <img src="assets/unity.svg" width="412" alt="Unity stack, listed as text at the end of this page" />
   <img src="assets/interests.svg" width="412" alt="Interests and research areas, listed as text at the end of this page" />
-  <img src="assets/status.svg" width="828" alt="" />
+  <img src="assets/goals.svg" width="412" alt="Goals, listed as text at the end of this page" />
+  <img src="assets/speaks.svg" width="412" alt="Languages I speak, listed as text at the end of this page" />
 </p>
 
 <details>
@@ -21,7 +22,7 @@
 | **Country** | Uzbekistan 🇺🇿 |
 | **Education** | Japan Digital University (JDU) |
 | **Machine** | Fedora Linux, NVIDIA GeForce RTX 4060 Laptop |
-| **Speaks** | Uzbek (native), English, Russian, Japanese (learning) |
+| **Speaks** | Uzbek (native), English (active), Russian (active), Japanese (learning) |
 
 | Stack | |
 | --- | --- |
