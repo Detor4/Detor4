@@ -18,11 +18,11 @@ ROLES = ["Game Developer", "Cyber Security", "Agency Security", "AI Engineer"]
 MOTTO = "Keep Learning. Keep Building."
 ABOUT = [("Name", NAME), ("Nickname", "Deto"), ("Age", "22"), ("Born", "27 November 2004"),
          ("Country", "Uzbekistan"), ("Studies", "Japan Digital University")]
-FOCUS = ["AI-powered applications", "AI Agents and LLMs", "RL and ML-Agents", "Deep Learning",
-         "Computer Vision (YOLO)", "Unity AI projects", "Mobile game development"]
+SECURITY = ["Cyber Security", "Agency Security"]
+SECURITY_TOOLS = []  # e.g. ["Nmap", "Wireshark"]: shown as tags in the security panel
 # Tags: a leading * marks the main one.
 STACK = [("Main language", ["*C#"]), ("Game engine", ["Unity"]),
-         ("Tools", ["Git", "Docker", "Linux"])]
+         ("Tools", ["Git", "Linux"])]
 AI = [("Training", ["PyTorch"]), ("Running models", ["Ollama", "ONNX"]),
       ("Image generation", ["Stable Diffusion", "LoRA"])]
 UNITY = [("Rendering and animation", ["URP", "Shader Graph", "DOTween"]),
@@ -59,11 +59,40 @@ def pairs(name, title, rows, h, step):
         body += text(PAD, y + step / 2 + 5, k, ROSE, 15) + text(PAD + 102, y + step / 2 + 6, v, WHITE, 18, True)
     save(name, W, h, title, body)
 
-def lines(name, title, rows, h, ground, step, size=18):
-    body = panel(h, title, ground)
-    for i, r in enumerate(rows):
-        body += text(PAD, 66 + (i + .5) * step, r, WHITE, size, True)
-    save(name, W, h, title, body)
+def roles(h=370, step=74, size=30):
+    body = panel(h, "what-i-do", RED)
+    for i, r in enumerate(ROLES):
+        y, main = 60 + i * step, r == SECURITY[0]
+        if main:  # the emphasised role sits on a white bar
+            body += f'<rect y="{y+8}" width="{W}" height="{step-16}" fill="{WHITE}"/>'
+        body += text(PAD, y + step / 2 + 10, r, RED if main else WHITE, size, True)
+    save("roles", W, h, "what I do", body)
+
+LOCK = ["00111100", "01100110", "01000010", "01000010", "11111111",
+        "11111111", "11100111", "11100111", "11111111", "11111111"]
+
+def security(h=306, cell=19):
+    """A padlock built from the hex bytes of the panel's own text."""
+    body, code, n = panel(h, "cyber-security", RED), " / ".join(SECURITY) + " / ", 0
+    for r, row in enumerate(LOCK):
+        for c, on in enumerate(row):
+            if on == "1":
+                x, y = PAD + c * cell, 76 + r * cell
+                body += (f'<rect x="{x}" y="{y}" width="{cell+.3}" height="{cell+.3}" fill="{WHITE}"/>'
+                         + text(x + 2.9, y + 13.6, f"{ord(code[n % len(code)]):02x}", RED, 11, True))
+                n += 1
+    x = PAD + 8 * cell + 24
+    for i, s in enumerate(SECURITY):
+        for j, word in enumerate(s.split()):
+            body += text(x, 104 + i * 84 + j * 30, word, WHITE, 26, True)
+    x0, y = x, 246
+    for tool in SECURITY_TOOLS:
+        w = len(tool) * 8.4 + 14
+        if x + w > W - 10:
+            x, y = x0, y + 30
+        body += f'<rect x="{x}" y="{y}" width="{w:.1f}" height="25" fill="{DARK}"/>' + text(x + 7, y + 17, tool, WHITE, 14, True)
+        x += w + 6
+    save("security", W, h, "cyber security", body)
 
 def speaks():
     """Full-width closing strip, one column per language."""
@@ -97,7 +126,7 @@ PIXELS = {"D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
 def hero():
     """A real hex dump: the bytes are the ASCII codes of the profile text, row by row."""
     w, cols, rows, cw, ch = 828, 48, 17, 17.25, 17
-    source = " / ".join([NAME, "Deto", *ROLES, MOTTO, *(f"{k}: {v}" for k, v in ABOUT), *FOCUS,
+    source = " / ".join([NAME, "Deto", *ROLES, MOTTO, *(f"{k}: {v}" for k, v in ABOUT), *SECURITY_TOOLS,
                          *(i.lstrip("*") for g in STACK + AI + UNITY for i in g[1])]) + " / "
     lit = {(1 + 6 * 2 * n + 2 * c + dc, 1 + 2 * r + dr) for n, letter in enumerate("DETO")
            for r, row in enumerate(PIXELS[letter]) for c, on in enumerate(row) if on == "1"
@@ -144,9 +173,9 @@ def hero():
 
 hero()
 pairs("about", "about", ABOUT, 370, 50)
-lines("roles", "what-i-do", ROLES, 370, RED, 74, 30)
-tags("ai", "ai", AI, 306, WINE)
-tags("unity", "unity", UNITY, 306)
-tags("stack", "stack", STACK, 306)
-lines("focus", "focus", FOCUS, 306, WINE, 33, 18)
+roles()
+security()
+tags("ai", "ai", AI, 306)
+tags("unity", "unity", UNITY, 306, WINE)
+tags("stack", "stack", STACK, 306, WINE)
 speaks()
