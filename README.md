@@ -21,13 +21,12 @@
 | **Age** | 22, born 27 November 2004 |
 | **Country** | Uzbekistan 🇺🇿 |
 | **Education** | Japan Digital University (JDU) |
-| **Machine** | Fedora Linux, NVIDIA GeForce RTX 4060 Laptop |
 | **Speaks** | Uzbek (native), English (active), Russian (active), Japanese (learning) |
 
 | Stack | |
 | --- | --- |
 | **Main language** | C# |
-| **Tools** | Git, Docker, Linux (Fedora) |
+| **Tools** | Git, Docker, Linux |
 | **AI** | PyTorch, Ollama, ONNX, Stable Diffusion, LoRA |
 | **Unity rendering** | Universal Render Pipeline (URP), Shader Graph |
 | **Unity animation** | DOTween |

@@ -17,8 +17,7 @@ NAME = "Abdufattoh Po'latov"
 ROLES = ["Game Developer", "Cyber Security", "Agency Security", "AI Engineer"]
 MOTTO = "Keep Learning. Keep Building."
 ABOUT = [("Name", NAME), ("Nickname", "Deto"), ("Age", "22"), ("Born", "27 November 2004"),
-         ("Country", "Uzbekistan"), ("Studies", "Japan Digital University"),
-         ("System", "Fedora Linux"), ("GPU", "RTX 4060 Laptop")]
+         ("Country", "Uzbekistan"), ("Studies", "Japan Digital University")]
 FOCUS = ["AI-powered applications", "AI Agents and LLMs", "RL and ML-Agents", "Deep Learning",
          "Computer Vision (YOLO)", "Unity AI projects", "Mobile game development"]
 # Tags: a leading * marks the main one.
@@ -145,7 +144,7 @@ def hero():
     save("hero", w, h + 6, f"DETO, {NAME}. {MOTTO}", body, css)
 
 hero()
-pairs("about", "about", ABOUT, 370, 38)
+pairs("about", "about", ABOUT, 370, 50)
 lines("roles", "what-i-do", ROLES, 370, RED, 74, 30)
 tags("ai", "ai", AI, 306, WINE)
 tags("unity", "unity", UNITY, 306)
