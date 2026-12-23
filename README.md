@@ -6,8 +6,7 @@
   <img src="assets/unity.svg" width="412" alt="Unity stack, listed as text at the end of this page" />
   <img src="assets/stack.svg" width="412" alt="Main language and tools, listed as text at the end of this page" />
   <img src="assets/focus.svg" width="412" alt="Current focus, listed as text at the end of this page" />
-  <img src="assets/goals.svg" width="412" alt="Goals, listed as text at the end of this page" />
-  <img src="assets/speaks.svg" width="412" alt="Languages I speak, listed as text at the end of this page" />
+  <img src="assets/speaks.svg" width="828" alt="Languages I speak, listed as text at the end of this page" />
 </p>
 
 <details>
@@ -36,12 +35,5 @@
 **What I do:** Game Developer, Cyber Security, Agency Security, AI Engineer
 
 **Focus:** AI-powered applications, AI Agents and LLMs, Reinforcement Learning and ML-Agents, Deep Learning, Computer Vision (YOLO), Unity AI projects, mobile game development
-
-**Goals**
-
-- [ ] Become an AI Engineer
-- [ ] Build intelligent autonomous systems
-- [ ] Create impactful open-source projects
-- [ ] Master the intersection of AI and Unity
 
 </details>

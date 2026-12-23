@@ -28,8 +28,6 @@ AI = [("Training", ["PyTorch"]), ("Running models", ["Ollama", "ONNX"]),
 UNITY = [("Rendering and animation", ["URP", "Shader Graph", "DOTween"]),
          ("Async and reactive", ["UniTask", "UniRx"]),
          ("Architecture", ["VContainer", "MVC", "MVP"])]
-GOALS = ["Become an AI Engineer", "Build intelligent autonomous", "  systems",
-         "Create impactful open-source", "  projects", "Master the intersection of", "  AI and Unity"]
 SPEAKS = [("Uzbek", "Native"), ("English", "Active"), ("Russian", "Active"), ("Japanese", "Learning")]
 
 # ---------------------------------------------------------------- RENDERING
@@ -37,7 +35,6 @@ W, PAD = 412, 22
 
 def text(x, y, s, fill=WHITE, size=16, bold=False, extra=""):
     """textLength pins the width, so columns line up whichever monospace font is installed."""
-    s, x = s.lstrip(), x + (len(s) - len(s.lstrip())) * size * .6
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" textLength="{len(s)*size*.6:.1f}" '
             f'lengthAdjust="spacingAndGlyphs"{" font-weight=" + chr(34) + "700" + chr(34) if bold else ""}{extra}>{escape(s)}</text>')
 
@@ -62,17 +59,19 @@ def pairs(name, title, rows, h, step):
         body += text(PAD, y + step / 2 + 5, k, ROSE, 15) + text(PAD + 102, y + step / 2 + 6, v, WHITE, 18, True)
     save(name, W, h, title, body)
 
-def lines(name, title, rows, h, ground, step, size=18, mark="", bold=True):
-    body, y = panel(h, title, ground), 66 - step / 2
-    for r in rows:
-        y += step * .82 if r.startswith(" ") else step  # wrapped lines sit closer
-        indent = 0
-        if mark:
-            indent = 30
-            if not r.startswith(" "):
-                body += f'<rect x="{PAD+1}" y="{y-14:.1f}" width="15" height="15" fill="none" stroke="{WHITE}" stroke-width="2"/>'
-        body += text(PAD + indent, y, r.strip(), WHITE, size, bold)
+def lines(name, title, rows, h, ground, step, size=18):
+    body = panel(h, title, ground)
+    for i, r in enumerate(rows):
+        body += text(PAD, 66 + (i + .5) * step, r, WHITE, size, True)
     save(name, W, h, title, body)
+
+def speaks():
+    """Full-width closing strip, one column per language."""
+    body = f'<rect width="828" height="118" fill="{RED}"/>'
+    for i, (language, level) in enumerate(SPEAKS):
+        x = 28 + i * 204
+        body += text(x, 56, language, WHITE, 28, True) + text(x, 90, level, WHITE, 22)
+    save("speaks", 828, 118, "Languages I speak", body)
 
 def tags(name, title, groups, h, ground=DARK):
     body, y = panel(h, title, ground), 78
@@ -150,5 +149,4 @@ tags("ai", "ai", AI, 306, WINE)
 tags("unity", "unity", UNITY, 306)
 tags("stack", "stack", STACK, 306)
 lines("focus", "focus", FOCUS, 306, WINE, 33, 18)
-lines("goals", "goals", GOALS, 292, RED, 34, 18, mark="box")
-pairs("speaks", "languages-i-speak", SPEAKS, 292, 52)
+speaks()
