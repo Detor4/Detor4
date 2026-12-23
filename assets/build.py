@@ -14,25 +14,21 @@ FONT = "ui-monospace,'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono
 
 # ---------------------------------------------------------------- CONTENT
 NAME = "Abdufattoh Po'latov"
-ROLES = ["AI Engineer in Progress", "Unity + AI Developer", "RAG Enthusiast", "Open Source Builder"]
+ROLES = ["Game Developer", "Cyber Security", "Agency Security", "AI Engineer"]
 MOTTO = "Keep Learning. Keep Building."
 ABOUT = [("Name", NAME), ("Nickname", "Deto"), ("Age", "22"), ("Born", "27 November 2004"),
          ("Country", "Uzbekistan"), ("Studies", "Japan Digital University"),
          ("System", "Fedora Linux"), ("GPU", "RTX 4060 Laptop")]
-NOW = ["AI-powered applications", "Reinforcement Learning", "Local RAG systems",
-       "Unity AI projects", "Computer Vision", "AI Agents"]
+FOCUS = ["AI-powered applications", "AI Agents and LLMs", "RL and ML-Agents", "Deep Learning",
+         "Computer Vision (YOLO)", "Unity AI projects", "Mobile game development"]
 # Tags: a leading * marks the main one.
-STACK = [("Languages", ["*C#", "JavaScript", "TypeScript", "Dart", "PHP", "SQL"]),
-         ("Games and mobile", ["Unity", "Flutter", "React Native"]),
-         ("Backend and DevOps", ["Laravel", "Git", "Docker", "Linux"])]
-AI = [("Training and inference", ["PyTorch", "Ollama", "ONNX"]),
-      ("Search and retrieval (RAG)", ["ChromaDB", "FAISS", "BM25"]),
+STACK = [("Main language", ["*C#"]), ("Game engine", ["Unity"]),
+         ("Tools", ["Git", "Docker", "Linux"])]
+AI = [("Training", ["PyTorch"]), ("Running models", ["Ollama", "ONNX"]),
       ("Image generation", ["Stable Diffusion", "LoRA"])]
 UNITY = [("Rendering and animation", ["URP", "Shader Graph", "DOTween"]),
          ("Async and reactive", ["UniTask", "UniRx"]),
          ("Architecture", ["VContainer", "MVC", "MVP"])]
-INTERESTS = ["RL and ML-Agents", "Deep Learning", "Computer Vision (YOLO)", "LLMs and AI Agents",
-             "RAG with Llama", "Mobile game development", "System design", "Open source and Linux"]
 GOALS = ["Become an AI Engineer", "Build intelligent autonomous", "  systems",
          "Create impactful open-source", "  projects", "Master the intersection of", "  AI and Unity"]
 SPEAKS = [("Uzbek", "Native"), ("English", "Active"), ("Russian", "Active"), ("Japanese", "Learning")]
@@ -103,7 +99,7 @@ PIXELS = {"D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
 def hero():
     """A real hex dump: the bytes are the ASCII codes of the profile text, row by row."""
     w, cols, rows, cw, ch = 828, 48, 17, 17.25, 17
-    source = " / ".join([NAME, "Deto", *ROLES, MOTTO, *(f"{k}: {v}" for k, v in ABOUT), *NOW,
+    source = " / ".join([NAME, "Deto", *ROLES, MOTTO, *(f"{k}: {v}" for k, v in ABOUT), *FOCUS,
                          *(i.lstrip("*") for g in STACK + AI + UNITY for i in g[1])]) + " / "
     lit = {(1 + 6 * 2 * n + 2 * c + dc, 1 + 2 * r + dr) for n, letter in enumerate("DETO")
            for r, row in enumerate(PIXELS[letter]) for c, on in enumerate(row) if on == "1"
@@ -150,10 +146,10 @@ def hero():
 
 hero()
 pairs("about", "about", ABOUT, 370, 38)
-lines("now", "working-on-now", NOW, 370, RED, 48, 20)
-tags("stack", "stack", STACK, 336)
-tags("ai", "ai-and-ml", AI, 336, WINE)
-tags("unity", "unity", UNITY, 306, WINE)
-lines("interests", "interests", INTERESTS, 306, DARK, 29, 17)
+lines("roles", "what-i-do", ROLES, 370, RED, 74, 30)
+tags("ai", "ai", AI, 306, WINE)
+tags("unity", "unity", UNITY, 306)
+tags("stack", "stack", STACK, 306)
+lines("focus", "focus", FOCUS, 306, WINE, 33, 18)
 lines("goals", "goals", GOALS, 292, RED, 34, 18, mark="box")
 pairs("speaks", "languages-i-speak", SPEAKS, 292, 52)
