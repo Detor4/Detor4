@@ -1,25 +1,12 @@
 <p align="center">
   <img src="assets/hero.svg" width="828" alt="DETO, Abdufattoh Pulatov. AI Engineer in Progress, Unity + AI Developer, RAG Enthusiast, Open Source Builder. Keep Learning. Keep Building." />
-</p>
-
-<p align="center">
-  <img src="assets/portrait.svg" width="412" alt="ASCII art portrait of Deto" />
   <img src="assets/whoami.svg" width="412" alt="Personal profile, listed as text at the end of this page" />
-</p>
-
-<p align="center">
+  <img src="assets/now.svg" width="412" alt="Current focus and goals, listed as text at the end of this page" />
   <img src="assets/stack.svg" width="412" alt="Languages, frameworks and tools, listed as text at the end of this page" />
   <img src="assets/ai.svg" width="412" alt="AI and machine learning tools, listed as text at the end of this page" />
-</p>
-
-<p align="center">
   <img src="assets/unity.svg" width="412" alt="Unity stack, listed as text at the end of this page" />
-  <img src="assets/research.svg" width="412" alt="Interests and research areas, listed as text at the end of this page" />
-</p>
-
-<p align="center">
-  <img src="assets/focus.svg" width="412" alt="Current focus, listed as text at the end of this page" />
-  <img src="assets/goals.svg" width="412" alt="Goals, listed as text at the end of this page" />
+  <img src="assets/interests.svg" width="412" alt="Interests and research areas, listed as text at the end of this page" />
+  <img src="assets/status.svg" width="828" alt="" />
 </p>
 
 <details>
