@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="828" alt="DETO, Abdufattoh Pulatov. AI Engineer in Progress, Unity + AI Developer, RAG Enthusiast, Open Source Builder. Keep Learning. Keep Building." />
+  <img src="assets/hero.svg" width="828" alt="DETO, Abdufattoh Po'latov. AI Engineer in Progress, Unity + AI Developer, RAG Enthusiast, Open Source Builder. Keep Learning. Keep Building." />
   <img src="assets/about.svg" width="412" alt="About me, listed as text at the end of this page" />
   <img src="assets/now.svg" width="412" alt="What I am working on now, listed as text at the end of this page" />
   <img src="assets/stack.svg" width="412" alt="Languages, frameworks and tools, listed as text at the end of this page" />
@@ -17,7 +17,7 @@
 
 | Profile | |
 | --- | --- |
-| **Name** | Abdufattoh Pulatov (Deto) |
+| **Name** | Abdufattoh Po'latov (Deto) |
 | **Age** | 22, born 27 November 2004 |
 | **Country** | Uzbekistan 🇺🇿 |
 | **Education** | Japan Digital University (JDU) |

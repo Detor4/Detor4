@@ -13,7 +13,7 @@ RED, ROSE, WHITE = "#c4162f", "#ff9a96", "#fff4f2"      # field, labels, values
 FONT = "ui-monospace,'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
 
 # ---------------------------------------------------------------- CONTENT
-NAME = "Abdufattoh Pulatov"
+NAME = "Abdufattoh Po'latov"
 ROLES = ["AI Engineer in Progress", "Unity + AI Developer", "RAG Enthusiast", "Open Source Builder"]
 MOTTO = "Keep Learning. Keep Building."
 ABOUT = [("Name", NAME), ("Nickname", "Deto"), ("Age", "22"), ("Born", "27 November 2004"),
